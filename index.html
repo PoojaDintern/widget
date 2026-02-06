@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compact Widget Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .widget-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .widget-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .examples-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .example-box {
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 350px;
+        }
+
+        .example-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        /* Different Background Styles */
+        .style-gradient { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .style-flat { background: #ecf0f1; }
+        .style-neon { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #0ff; }
+        .style-elegant { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); }
+        .style-card { background: #fff; border: 2px solid #e0e0e0; }
+        .style-outlined { background: #fafafa; border: 2px dashed #667eea; }
+        .style-switch { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; }
+        .style-modern { background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); }
+        .style-striped { background: #f8f9fa; }
+        .style-bordered { background: white; border: 3px solid #667eea; }
+        .style-shadow { background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .style-minimal { background: #fafafa; border-left: 4px solid #667eea; }
+        .style-rounded { background: #fff; border-radius: 20px; }
+        .style-underline { background: #f8f9fa; }
+        .style-fade { background: linear-gradient(135deg, #434343 0%, #000000 100%); }
+        .style-3d { background: linear-gradient(135deg, #16222a 0%, #3a6073 100%); }
+        .style-elevated { background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .style-hover { background: #f5f5f5; }
+
+        /* Calendar Styles */
+        .calendar {
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+        }
+
+        .modern-calendar {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .minimal-calendar {
+            background: #34495e;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header h3 {
+            color: white;
+            font-size: 1em;
+            margin: 0;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .calendar-nav button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .calendar-nav button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+
+        .calendar-day-name {
+            text-align: center;
+            font-weight: bold;
+            padding: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        .calendar-date {
+            text-align: center;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+
+        .calendar-date:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .calendar-date.today {
+            background: white;
+            color: #11998e;
+            font-weight: bold;
+        }
+
+        .time-display {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+        }
+
+        .time-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .time-toggle button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .time-toggle button.active {
+            background: white;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        /* Dropdown Styles */
+        .custom-dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .custom-dropdown-selected {
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .neon-dropdown .custom-dropdown-selected {
+            background: rgba(0,255,255,0.1);
+            color: #0ff;
+            border-color: #0ff;
+        }
+
+        .neon-dropdown .custom-dropdown-selected:hover {
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        .elegant-dropdown .custom-dropdown-selected {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .elegant-dropdown .custom-dropdown-selected:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .custom-dropdown-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 5px;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .custom-dropdown-options.show {
+            display: block;
+        }
+
+        .neon-dropdown .custom-dropdown-options {
+            background: #1a1a2e;
+            border-color: #0ff;
+        }
+
+        .elegant-dropdown .custom-dropdown-options {
+            background: #2c3e50;
+            border-color: #3498db;
+        }
+
+        .custom-dropdown-option {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .neon-dropdown .custom-dropdown-option {
+            color: #0ff;
+        }
+
+        .neon-dropdown .custom-dropdown-option:hover {
+            background: rgba(0,255,255,0.2);
+        }
+
+        .elegant-dropdown .custom-dropdown-option {
+            color: white;
+        }
+
+        .elegant-dropdown .custom-dropdown-option:hover {
+            background: rgba(52,152,219,0.3);
+        }
+
+        /* Radio Button Styles */
+        .custom-radio {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .card-radio {
+            border: 2px solid #e0e0e0;
+            background: white;
+        }
+
+        .card-radio:hover {
+            border-color: #667eea;
+            box-shadow: 0 3px 10px rgba(102,126,234,0.2);
+        }
+
+        .outlined-radio {
+            border: 2px solid #764ba2;
+        }
+
+        .outlined-radio:hover {
+            background: rgba(118,75,162,0.1);
+        }
+
+        .custom-radio input[type="radio"] {
+            display: none;
+        }
+
+        .custom-radio-circle {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #667eea;
+            border-radius: 50%;
+            margin-right: 12px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .custom-radio input[type="radio"]:checked ~ .custom-radio-circle {
+            background: #667eea;
+        }
+
+        .custom-radio input[type="radio"]:checked ~ .custom-radio-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .toggle-switch input[type="checkbox"] {
+            display: none;
+        }
+
+        .toggle-slider {
+            width: 50px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 34px;
+            position: relative;
+            transition: all 0.3s;
+            margin-right: 12px;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch input[type="checkbox"]:checked ~ .toggle-slider {
+            background: #2ecc71;
+        }
+
+        .toggle-switch input[type="checkbox"]:checked ~ .toggle-slider::before {
+            transform: translateX(24px);
+        }
+
+        .toggle-label {
+            color: white;
+        }
+
+        /* Modern Checkbox Styles */
+        .custom-checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .modern-checkbox {
+            border: 2px solid #e0e0e0;
+        }
+
+        .modern-checkbox:hover {
+            border-color: #11998e;
+            background: rgba(17,153,142,0.05);
+        }
+
+        .custom-checkbox input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-checkbox-box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #11998e;
+            border-radius: 4px;
+            margin-right: 12px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .custom-checkbox input[type="checkbox"]:checked ~ .custom-checkbox-box {
+            background: #11998e;
+        }
+
+        .custom-checkbox input[type="checkbox"]:checked ~ .custom-checkbox-box::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Table Styles */
+        .search-bar {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .table-container {
+            width: 100%;
+            max-height: 250px;
+            overflow: auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        /* Custom Scrollbar for Tables */
+        .table-container::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .table-container::-webkit-scrollbar-corner {
+            background: #f1f1f1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.9em;
+        }
+
+        .striped-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .bordered-table thead {
+            background: #34495e;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.9em;
+            white-space: nowrap;
+        }
+
+        th:hover {
+            background: rgba(0,0,0,0.1);
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            white-space: nowrap;
+        }
+
+        .striped-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .bordered-table tbody tr {
+            border: 1px solid #dee2e6;
+        }
+
+        tr:hover {
+            background: #f0f0f0 !important;
+        }
+
+        /* Accordion Styles */
+        .accordion-item {
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .shadow-accordion {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .minimal-accordion {
+            border-left: 4px solid #667eea;
+        }
+
+        .accordion-header {
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .shadow-accordion .accordion-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .minimal-accordion .accordion-header {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .accordion-header:hover {
+            opacity: 0.9;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+            font-size: 0.9em;
+        }
+
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 300px;
+        }
+
+        .accordion-body {
+            padding: 15px;
+            color: #666;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        /* Tabs Styles */
+        .tabs {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tab-headers {
+            display: flex;
+        }
+
+        .tab-header {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .rounded-tabs .tab-header {
+            background: #e0e0e0;
+            margin: 0 2px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .rounded-tabs .tab-header.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .underline-tabs .tab-header {
+            background: transparent;
+            border-bottom: 3px solid transparent;
+        }
+
+        .underline-tabs .tab-header.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            animation: fadeIn 0.4s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Carousel Styles */
+        .carousel {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .fade-carousel .carousel-item:nth-child(1) { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+        }
+
+        .fade-carousel .carousel-item:nth-child(2) { 
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+        }
+
+        .fade-carousel .carousel-item:nth-child(3) { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+        }
+
+        .carousel-3d .carousel-item:nth-child(1) { 
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); 
+        }
+
+        .carousel-3d .carousel-item:nth-child(2) { 
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); 
+        }
+
+        .carousel-3d .carousel-item:nth-child(3) { 
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); 
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 15px;
+        }
+
+        .carousel-btn {
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3em;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-indicator.active {
+            background: white;
+            width: 25px;
+            border-radius: 5px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .elevated-card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .elevated-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .hover-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+        }
+
+        .hover-card .card-image {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(102,126,234,0.3);
+        }
+
+        /* Drag and Drop Styles */
+        .drag-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            min-height: 250px;
+        }
+
+        .drop-zone {
+            background: white;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 12px;
+            min-height: 200px;
+            transition: all 0.3s;
+        }
+
+        .drop-zone h4 {
+            margin: 0 0 12px 0;
+            color: #667eea;
+            font-size: 0.95em;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .drop-zone.drag-over {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .drag-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+
+        .drag-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .drag-item.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .drag-handle {
+            color: #999;
+            font-size: 1em;
+            cursor: grab;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        /* File Drop Zone Styles */
+        .file-drop-zone {
+            background: white;
+            border: 3px dashed #11998e;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-drop-zone.drag-over {
+            background: rgba(17, 153, 142, 0.1);
+            border-color: #38ef7d;
+            transform: scale(1.02);
+        }
+
+        .file-drop-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-icon {
+            font-size: 3em;
+            margin-bottom: 8px;
+        }
+
+        .file-drop-text {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .file-drop-subtext {
+            font-size: 0.9em;
+            color: #666;
+            margin: 0;
+        }
+
+        .browse-button {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .browse-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(17, 153, 142, 0.3);
+        }
+
+        .file-list {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .file-item {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+
+        .file-item:hover {
+            background: #e9ecef;
+            border-color: #11998e;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-name {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .file-size {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .file-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+        }
+
+        .file-remove:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .examples-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-box {
+                min-height: 300px;
+            }
+            
+            .drag-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Compact Widget Showcase</h1>
+
+        <!-- Calendar Widget -->
+        <div class="widget-section">
+            <h2>📅 Calendar Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-gradient">
+                    <h3>Modern Calendar</h3>
+                    <div class="calendar modern-calendar" id="calendar1">
+                        <div class="calendar-header">
+                            <h3 id="monthYear1"></h3>
+                            <div class="calendar-nav">
+                                <button onclick="prevMonth(1)">◄</button>
+                                <button onclick="nextMonth(1)">►</button>
+                            </div>
+                        </div>
+                        <div class="calendar-days" id="dayNames1"></div>
+                        <div class="calendar-days" id="calendarDates1"></div>
+                        <div class="time-display" id="timeDisplay1">00:00:00</div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-flat">
+                    <h3>Minimalist Calendar</h3>
+                    <div class="calendar minimal-calendar" id="calendar2">
+                        <div class="calendar-header">
+                            <h3 id="monthYear2"></h3>
+                            <div class="calendar-nav">
+                                <button onclick="prevMonth(2)">◄</button>
+                                <button onclick="nextMonth(2)">►</button>
+                            </div>
+                        </div>
+                        <div class="calendar-days" id="dayNames2"></div>
+                        <div class="calendar-days" id="calendarDates2"></div>
+                        <div class="time-display" id="timeDisplay2">00:00:00</div>
+                        <div class="time-toggle">
+                            <button id="time12" class="active" onclick="setTimeFormat(12)">12h</button>
+                            <button id="time24" onclick="setTimeFormat(24)">24h</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Widgets -->
+        <div class="widget-section">
+            <h2>📋 Dropdown Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-neon">
+                    <h3>Neon Dropdown</h3>
+                    <div class="custom-dropdown neon-dropdown" onclick="toggleDropdown(this)">
+                        <div class="custom-dropdown-selected">
+                            <span>Choose a theme</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="custom-dropdown-options">
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">Dark Mode</div>
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">Light Mode</div>
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">Auto</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-elegant">
+                    <h3>Elegant Dropdown</h3>
+                    <div class="custom-dropdown elegant-dropdown" onclick="toggleDropdown(this)">
+                        <div class="custom-dropdown-selected">
+                            <span>Select language</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="custom-dropdown-options">
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">🇺🇸 English</div>
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">🇪🇸 Spanish</div>
+                            <div class="custom-dropdown-option" onclick="selectOption(this, event)">🇫🇷 French</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Radio Button Widgets -->
+        <div class="widget-section">
+            <h2>🔘 Radio Button Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-card">
+                    <h3>Card Style Radios</h3>
+                    <label class="custom-radio card-radio">
+                        <input type="radio" name="plan1" checked>
+                        <div class="custom-radio-circle"></div>
+                        <span>Premium - $29/mo</span>
+                    </label>
+                    <label class="custom-radio card-radio">
+                        <input type="radio" name="plan1">
+                        <div class="custom-radio-circle"></div>
+                        <span>Standard - $19/mo</span>
+                    </label>
+                    <label class="custom-radio card-radio">
+                        <input type="radio" name="plan1">
+                        <div class="custom-radio-circle"></div>
+                        <span>Basic - $9/mo</span>
+                    </label>
+                </div>
+                
+                <div class="example-box style-outlined">
+                    <h3>Outlined Radios</h3>
+                    <label class="custom-radio outlined-radio">
+                        <input type="radio" name="plan2" checked>
+                        <div class="custom-radio-circle"></div>
+                        <span>Small</span>
+                    </label>
+                    <label class="custom-radio outlined-radio">
+                        <input type="radio" name="plan2">
+                        <div class="custom-radio-circle"></div>
+                        <span>Medium</span>
+                    </label>
+                    <label class="custom-radio outlined-radio">
+                        <input type="radio" name="plan2">
+                        <div class="custom-radio-circle"></div>
+                        <span>Large</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkbox Widgets -->
+        <div class="widget-section">
+            <h2>☑️ Checkbox Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-switch">
+                    <h3>Toggle Switches</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Email Notifications</span>
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">SMS Alerts</span>
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Push Notifications</span>
+                    </label>
+                </div>
+                
+                <div class="example-box style-modern">
+                    <h3>Modern Checkboxes</h3>
+                    <label class="custom-checkbox modern-checkbox">
+                        <input type="checkbox" checked>
+                        <div class="custom-checkbox-box"></div>
+                        <span>HTML</span>
+                    </label>
+                    <label class="custom-checkbox modern-checkbox">
+                        <input type="checkbox" checked>
+                        <div class="custom-checkbox-box"></div>
+                        <span>CSS</span>
+                    </label>
+                    <label class="custom-checkbox modern-checkbox">
+                        <input type="checkbox">
+                        <div class="custom-checkbox-box"></div>
+                        <span>JavaScript</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Widget -->
+        <div class="widget-section">
+            <h2>📊 Table Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-striped">
+                    <h3>Striped Table</h3>
+                    <input type="text" class="search-bar" id="searchBar1" placeholder="🔍 Search..." onkeyup="searchTable(1)">
+                    <div class="table-container striped-table">
+                        <table id="dataTable1">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable(1, 0)">Name</th>
+                                    <th onclick="sortTable(1, 1)">Email</th>
+                                    <th onclick="sortTable(1, 2)">Department</th>
+                                    <th onclick="sortTable(1, 3)">Status</th>
+                                    <th onclick="sortTable(1, 4)">Location</th>
+                                    <th onclick="sortTable(1, 5)">Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>John Doe</td><td>john@example.com</td><td>Engineering</td><td>Active</td><td>New York, USA</td><td>$85,000</td></tr>
+                                <tr><td>Jane Smith</td><td>jane@example.com</td><td>Marketing</td><td>Active</td><td>San Francisco, USA</td><td>$72,000</td></tr>
+                                <tr><td>Bob Johnson</td><td>bob@example.com</td><td>Sales</td><td>Inactive</td><td>Chicago, USA</td><td>$68,000</td></tr>
+                                <tr><td>Alice Williams</td><td>alice@example.com</td><td>Engineering</td><td>Active</td><td>Seattle, USA</td><td>$92,000</td></tr>
+                                <tr><td>Charlie Brown</td><td>charlie@example.com</td><td>HR</td><td>Active</td><td>Boston, USA</td><td>$65,000</td></tr>
+                                <tr><td>Diana Prince</td><td>diana@example.com</td><td>Legal</td><td>Active</td><td>Los Angeles, USA</td><td>$95,000</td></tr>
+                                <tr><td>Ethan Hunt</td><td>ethan@example.com</td><td>Operations</td><td>Inactive</td><td>Miami, USA</td><td>$78,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="example-box style-bordered">
+                    <h3>Bordered Table</h3>
+                    <input type="text" class="search-bar" id="searchBar2" placeholder="🔍 Search..." onkeyup="searchTable(2)">
+                    <div class="table-container bordered-table">
+                        <table id="dataTable2">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable(2, 0)">Product</th>
+                                    <th onclick="sortTable(2, 1)">Price</th>
+                                    <th onclick="sortTable(2, 2)">Stock</th>
+                                    <th onclick="sortTable(2, 3)">Category</th>
+                                    <th onclick="sortTable(2, 4)">Supplier</th>
+                                    <th onclick="sortTable(2, 5)">Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Laptop</td><td>$999</td><td>25</td><td>Electronics</td><td>Tech Corp</td><td>4.5/5</td></tr>
+                                <tr><td>Mouse</td><td>$29</td><td>150</td><td>Accessories</td><td>Periph Inc</td><td>4.2/5</td></tr>
+                                <tr><td>Keyboard</td><td>$79</td><td>80</td><td>Accessories</td><td>Periph Inc</td><td>4.7/5</td></tr>
+                                <tr><td>Monitor</td><td>$299</td><td>45</td><td>Electronics</td><td>Display Co</td><td>4.6/5</td></tr>
+                                <tr><td>Headphones</td><td>$149</td><td>60</td><td>Audio</td><td>Sound Ltd</td><td>4.8/5</td></tr>
+                                <tr><td>Webcam</td><td>$89</td><td>35</td><td>Electronics</td><td>Video Tech</td><td>4.3/5</td></tr>
+                                <tr><td>USB Cable</td><td>$12</td><td>200</td><td>Accessories</td><td>Cable Co</td><td>4.1/5</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accordion Widgets -->
+        <div class="widget-section">
+            <h2>📂 Accordion Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-shadow">
+                    <h3>Shadow Accordion</h3>
+                    <div class="accordion-item shadow-accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>What is JavaScript?</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                JavaScript is a programming language for web development.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item shadow-accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>What is CSS?</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                CSS is used for styling web pages.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-minimal">
+                    <h3>Minimal Accordion</h3>
+                    <div class="accordion-item minimal-accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>⚙️ General Settings</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Configure general application settings.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item minimal-accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>🔒 Privacy Settings</span>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Manage privacy and data sharing options.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Widgets -->
+        <div class="widget-section">
+            <h2>📑 Tabs Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-rounded">
+                    <h3>Rounded Tabs</h3>
+                    <div class="tabs rounded-tabs">
+                        <div class="tab-headers">
+                            <button class="tab-header active" onclick="showTab(event, 'tab1-1')">Home</button>
+                            <button class="tab-header" onclick="showTab(event, 'tab1-2')">Profile</button>
+                            <button class="tab-header" onclick="showTab(event, 'tab1-3')">Settings</button>
+                        </div>
+                        <div id="tab1-1" class="tab-content active">
+                            <p>Welcome to the home section!</p>
+                        </div>
+                        <div id="tab1-2" class="tab-content">
+                            <p>View your profile information.</p>
+                        </div>
+                        <div id="tab1-3" class="tab-content">
+                            <p>Manage your settings.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-underline">
+                    <h3>Underline Tabs</h3>
+                    <div class="tabs underline-tabs">
+                        <div class="tab-headers">
+                            <button class="tab-header active" onclick="showTab(event, 'tab2-1')">📊 Stats</button>
+                            <button class="tab-header" onclick="showTab(event, 'tab2-2')">👥 Team</button>
+                            <button class="tab-header" onclick="showTab(event, 'tab2-3')">⚙️ Config</button>
+                        </div>
+                        <div id="tab2-1" class="tab-content active">
+                            <p>View statistics and analytics.</p>
+                        </div>
+                        <div id="tab2-2" class="tab-content">
+                            <p>Manage team members.</p>
+                        </div>
+                        <div id="tab2-3" class="tab-content">
+                            <p>Configure system settings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Widgets -->
+        <div class="widget-section">
+            <h2>🎠 Carousel Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-fade">
+                    <h3>Fade Carousel</h3>
+                    <div class="carousel fade-carousel" id="carousel1">
+                        <div class="carousel-inner" id="carouselInner1">
+                            <div class="carousel-item">Slide 1</div>
+                            <div class="carousel-item">Slide 2</div>
+                            <div class="carousel-item">Slide 3</div>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-btn" onclick="moveCarousel('carousel1', -1)">‹</button>
+                            <button class="carousel-btn" onclick="moveCarousel('carousel1', 1)">›</button>
+                        </div>
+                        <div class="carousel-indicators">
+                            <div class="carousel-indicator active" onclick="goToSlide('carousel1', 0)"></div>
+                            <div class="carousel-indicator" onclick="goToSlide('carousel1', 1)"></div>
+                            <div class="carousel-indicator" onclick="goToSlide('carousel1', 2)"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-3d">
+                    <h3>3D Carousel</h3>
+                    <div class="carousel carousel-3d" id="carousel2">
+                        <div class="carousel-inner" id="carouselInner2">
+                            <div class="carousel-item">Image 1</div>
+                            <div class="carousel-item">Image 2</div>
+                            <div class="carousel-item">Image 3</div>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-btn" onclick="moveCarousel('carousel2', -1)">‹</button>
+                            <button class="carousel-btn" onclick="moveCarousel('carousel2', 1)">›</button>
+                        </div>
+                        <div class="carousel-indicators">
+                            <div class="carousel-indicator active" onclick="goToSlide('carousel2', 0)"></div>
+                            <div class="carousel-indicator" onclick="goToSlide('carousel2', 1)"></div>
+                            <div class="carousel-indicator" onclick="goToSlide('carousel2', 2)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Widgets -->
+        <div class="widget-section">
+            <h2>🎴 Card Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-elevated">
+                    <h3>Elevated Cards</h3>
+                    <div class="card elevated-card">
+                        <div class="card-image">🎨</div>
+                        <div class="card-content">
+                            <div class="card-title">Design Card</div>
+                            <div class="card-text">Beautiful elevated design.</div>
+                            <button class="card-button">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-hover">
+                    <h3>Hover Effect Cards</h3>
+                    <div class="card hover-card">
+                        <div class="card-image">💻</div>
+                        <div class="card-content">
+                            <div class="card-title">Dev Card</div>
+                            <div class="card-text">Hover for cool effects!</div>
+                            <button class="card-button">View More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drag and Drop Widgets -->
+        <div class="widget-section">
+            <h2>🎯 Drag and Drop Widgets</h2>
+            <div class="examples-row">
+                <div class="example-box style-gradient">
+                    <h3>Task Manager</h3>
+                    <div class="drag-container">
+                        <div class="drop-zone" id="todo-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <h4>📝 To Do</h4>
+                            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="task1">
+                                <span class="drag-handle">⋮⋮</span>
+                                <span>Design Homepage</span>
+                            </div>
+                            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="task2">
+                                <span class="drag-handle">⋮⋮</span>
+                                <span>Write Documentation</span>
+                            </div>
+                            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="task3">
+                                <span class="drag-handle">⋮⋮</span>
+                                <span>Code Review</span>
+                            </div>
+                        </div>
+                        <div class="drop-zone" id="progress-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <h4>🔄 In Progress</h4>
+                            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="task4">
+                                <span class="drag-handle">⋮⋮</span>
+                                <span>Fix Bugs</span>
+                            </div>
+                        </div>
+                        <div class="drop-zone" id="done-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <h4>✅ Done</h4>
+                            <div class="drag-item" draggable="true" ondragstart="drag(event)" id="task5">
+                                <span class="drag-handle">⋮⋮</span>
+                                <span>Setup Project</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box style-modern">
+                    <h3>File Uploader</h3>
+                    <div class="file-drop-zone" id="fileDropZone" ondrop="dropFile(event)" ondragover="allowDrop(event)" ondragleave="dragLeave(event)">
+                        <div class="file-drop-content">
+                            <div class="file-icon">📁</div>
+                            <p class="file-drop-text">Drag & Drop files here</p>
+                            <p class="file-drop-subtext">or click to browse</p>
+                            <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFiles(this.files)">
+                            <button class="browse-button" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                        </div>
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Calendar Functions
+        const calendars = {
+            1: new Date(),
+            2: new Date()
+        };
+
+        let timeFormat = 12; // 12-hour format by default
+
+        function renderCalendar(id) {
+            const currentDate = calendars[id];
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('monthYear' + id).textContent = 
+                new Date(year, month).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            document.getElementById('dayNames' + id).innerHTML = 
+                dayNames.map(day => `<div class="calendar-day-name">${day}</div>`).join('');
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            
+            let datesHTML = '';
+            for (let i = 0; i < firstDay; i++) {
+                datesHTML += '<div class="calendar-date"></div>';
+            }
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === today.getDate() && 
+                               month === today.getMonth() && 
+                               year === today.getFullYear();
+                datesHTML += `<div class="calendar-date ${isToday ? 'today' : ''}">${day}</div>`;
+            }
+            
+            document.getElementById('calendarDates' + id).innerHTML = datesHTML;
+        }
+
+        function prevMonth(id) {
+            calendars[id].setMonth(calendars[id].getMonth() - 1);
+            renderCalendar(id);
+        }
+
+        function nextMonth(id) {
+            calendars[id].setMonth(calendars[id].getMonth() + 1);
+            renderCalendar(id);
+        }
+
+        function updateTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let timeString;
+            
+            if (timeFormat === 12) {
+                let ampm = hours >= 12 ? ' PM' : ' AM';
+                hours = hours % 12 || 12;
+                timeString = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}${ampm}`;
+            } else {
+                timeString = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+            
+            document.getElementById('timeDisplay1').textContent = timeString;
+            document.getElementById('timeDisplay2').textContent = timeString;
+        }
+
+        function setTimeFormat(format) {
+            timeFormat = format;
+            document.getElementById('time12').classList.toggle('active', format === 12);
+            document.getElementById('time24').classList.toggle('active', format === 24);
+            updateTime();
+        }
+
+        // Dropdown Functions
+        function toggleDropdown(el) {
+            const options = el.querySelector('.custom-dropdown-options');
+            options.classList.toggle('show');
+        }
+
+        function selectOption(el, event) {
+            event.stopPropagation();
+            const dropdown = el.closest('.custom-dropdown');
+            const selected = dropdown.querySelector('.custom-dropdown-selected span');
+            selected.textContent = el.textContent;
+            dropdown.querySelector('.custom-dropdown-options').classList.remove('show');
+        }
+
+        // Table Functions
+        function searchTable(id) {
+            const input = document.getElementById('searchBar' + id);
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('dataTable' + id);
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName('td');
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j].textContent.toUpperCase().indexOf(filter) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                tr[i].style.display = found ? '' : 'none';
+            }
+        }
+
+        function sortTable(id, col) {
+            const table = document.getElementById('dataTable' + id);
+            const tbody = table.getElementsByTagName('tbody')[0];
+            const rows = Array.from(tbody.getElementsByTagName('tr'));
+            
+            rows.sort((a, b) => {
+                const aVal = a.getElementsByTagName('td')[col].textContent;
+                const bVal = b.getElementsByTagName('td')[col].textContent;
+                return aVal.localeCompare(bVal, undefined, { numeric: true });
+            });
+            
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Accordion Functions
+        function toggleAccordion(el) {
+            const content = el.nextElementSibling;
+            const icon = el.querySelector('.accordion-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Tab Functions
+        function showTab(evt, tabId) {
+            const tabContent = evt.target.closest('.tabs').querySelectorAll('.tab-content');
+            tabContent.forEach(content => content.classList.remove('active'));
+            
+            const tabHeaders = evt.target.closest('.tabs').querySelectorAll('.tab-header');
+            tabHeaders.forEach(header => header.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            evt.target.classList.add('active');
+        }
+
+        // Carousel Functions
+        const carouselStates = { carousel1: 0, carousel2: 0 };
+
+        function moveCarousel(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            const inner = carousel.querySelector('.carousel-inner');
+            const items = inner.querySelectorAll('.carousel-item');
+            const indicators = carousel.querySelectorAll('.carousel-indicator');
+            
+            carouselStates[carouselId] = (carouselStates[carouselId] + direction + items.length) % items.length;
+            
+            inner.style.transform = `translateX(-${carouselStates[carouselId] * 100}%)`;
+            
+            indicators.forEach((ind, idx) => {
+                ind.classList.toggle('active', idx === carouselStates[carouselId]);
+            });
+        }
+
+        function goToSlide(carouselId, index) {
+            const carousel = document.getElementById(carouselId);
+            const inner = carousel.querySelector('.carousel-inner');
+            const indicators = carousel.querySelectorAll('.carousel-indicator');
+            
+            carouselStates[carouselId] = index;
+            inner.style.transform = `translateX(-${index * 100}%)`;
+            
+            indicators.forEach((ind, idx) => {
+                ind.classList.toggle('active', idx === index);
+            });
+        }
+
+        // Initialize
+        renderCalendar(1);
+        renderCalendar(2);
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Auto-play for carousel2
+        setInterval(() => {
+            moveCarousel('carousel2', 1);
+        }, 3000);
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.custom-dropdown')) {
+                document.querySelectorAll('.custom-dropdown-options').forEach(opt => {
+                    opt.classList.remove('show');
+                });
+            }
+        });
+
+        // Drag and Drop Functions
+        function allowDrop(ev) {
+            ev.preventDefault();
+            if (ev.target.classList.contains('drop-zone')) {
+                ev.target.classList.add('drag-over');
+            }
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.target.classList.add('dragging');
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            
+            if (draggedElement) {
+                draggedElement.classList.remove('dragging');
+                
+                let dropZone = ev.target;
+                if (!dropZone.classList.contains('drop-zone')) {
+                    dropZone = dropZone.closest('.drop-zone');
+                }
+                
+                if (dropZone) {
+                    dropZone.appendChild(draggedElement);
+                    dropZone.classList.remove('drag-over');
+                }
+            }
+        }
+
+        document.addEventListener('dragend', (e) => {
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.classList.remove('drag-over');
+            });
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.classList.remove('dragging');
+            });
+        });
+
+        // File Drop Functions
+        const fileDropZone = document.getElementById('fileDropZone');
+        const uploadedFiles = [];
+
+        fileDropZone.addEventListener('click', (e) => {
+            if (e.target === fileDropZone || e.target.closest('.file-drop-content')) {
+                document.getElementById('fileInput').click();
+            }
+        });
+
+        function dragLeave(ev) {
+            if (ev.target.id === 'fileDropZone') {
+                ev.target.classList.remove('drag-over');
+            }
+        }
+
+        function dropFile(ev) {
+            ev.preventDefault();
+            ev.target.classList.remove('drag-over');
+            
+            const files = ev.dataTransfer.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            const fileList = document.getElementById('fileList');
+            
+            Array.from(files).forEach(file => {
+                if (!uploadedFiles.find(f => f.name === file.name && f.size === file.size)) {
+                    uploadedFiles.push(file);
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div class="file-info">
+                            <span class="file-name">${file.name}</span>
+                            <span class="file-size">(${formatFileSize(file.size)})</span>
+                        </div>
+                        <button class="file-remove" onclick="removeFile('${file.name}', ${file.size})">Remove</button>
+                    `;
+                    
+                    fileList.appendChild(fileItem);
+                }
+            });
+        }
+
+        function removeFile(fileName, fileSize) {
+            const index = uploadedFiles.findIndex(f => f.name === fileName && f.size === fileSize);
+            if (index > -1) {
+                uploadedFiles.splice(index, 1);
+            }
+            
+            const fileList = document.getElementById('fileList');
+            const fileItems = fileList.getElementsByClassName('file-item');
+            for (let item of fileItems) {
+                if (item.querySelector('.file-name').textContent === fileName) {
+                    item.remove();
+                    break;
+                }
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>
